@@ -1,0 +1,228 @@
+/* ======== RESET ET BASE ======= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background:linear-gradient(135deg, #f163b1, #3b82f6);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ======= CONTAINER PRINCIPAL =======*/
+.container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+}
+
+/* ======= HEADER MODERNE ========= */
+header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background:linear-gradient(135deg,#333,#111827);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+header h1 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+header h1:hover {
+    transform: scale(1.05);
+}
+
+.nav-bar {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-bar a {
+    text-decoration: none;
+    font-weight: 600;
+    color: white;
+    position: relative;
+    padding: 0.3rem 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.nav-bar a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #facc15;
+    transition: width 0.3s ease;
+}
+
+.nav-bar a:hover {
+    color: #facc15;
+}
+
+.nav-bar a:hover::after {
+    width: 100%;
+}
+
+/* Bouton Inscription */
+.btn-inscription {
+    background-color: #facc15;
+    color: #111827;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-inscription:hover {
+    transform: scale(1.05);
+    background-color: #eab308;
+}
+
+/* =====MAIN / FORMULAIRE ====== */
+main {
+    grid-area: main;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.main-center {
+    width: 100%;
+    max-width: 500px;
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Formulaire */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #f163d2;
+}
+
+.form label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="number"],
+.form input[type="password"] {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form input:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+.form input[type="radio"] {
+    margin-right: 5px;
+}
+
+.form button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9999px;
+    background-color: #6366f1;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.form button:hover {
+    background-color: #4f46e5;
+    transform: scale(1.05);
+}
+
+/* ====== FOOTER  ====== */
+footer {
+    grid-area: footer;
+    background-color: #111827;
+    color: #d1d5db;
+    padding: 40px 20px;
+}
+
+.footer-center {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-center a {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-center a:hover {
+    color: #facc15;
+}
+
+/* ==== RESPONSIVE ======== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .nav-bar {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .main-center {
+        padding: 20px;
+    }
+
+    .footer-center {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
